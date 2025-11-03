@@ -627,18 +627,6 @@ class TorControlProtocol(LineOnlyReceiver):
         if self.command:
             return
 
-        if len(self.commands):
-            self.command = self.commands.pop(0)
-            (d, cmd, cmd_arg) = self.command
-            self.defer = d
-
-            self.debuglog.write(cmd + b'\n')
-            self.debuglog.flush()
-
-            data = cmd + b'\r\n'
-            txtorlog.msg("cmd: {}".format(data.strip()))
-            self.transport.write(data)
-
     def _auth_failed(self, fail):
         """
         Errback if authentication fails.
