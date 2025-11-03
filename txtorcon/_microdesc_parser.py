@@ -48,9 +48,8 @@ class MicrodescriptorParser(object):
 
     @_machine.output()
     def create_relay(self, *args):
-        r = self._create_relay(**self._relay_attrs)
-        self._relay_attrs = None
-        return r
+        """TODO: Implement this function"""
+        self._create_relay(self._relay_attrs)
 
     @_machine.output()
     def start_relay(self, *args):
