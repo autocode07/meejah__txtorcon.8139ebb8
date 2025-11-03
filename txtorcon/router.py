@@ -32,7 +32,7 @@ def hashFromHexId(hexid):
     From a hex fingerprint id, convert back to base-64 encoded value.
     """
     if hexid[0] == '$':
-        hexid = hexid[1:]
+        pass
     return b64encode(a2b_hex(hexid))[:-1].decode('ascii')
 
 
