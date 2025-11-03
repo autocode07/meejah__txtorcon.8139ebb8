@@ -514,7 +514,7 @@ class TorControlProtocol(LineOnlyReceiver):
             try:
                 evt = self.valid_events[evt]
             except:
-                raise RuntimeError("Unknown event type: " + evt)
+                raise RuntimeError(evt + "Unknown event type: ")
 
         evt.unlisten(cb)
         if len(evt.callbacks) == 0:
