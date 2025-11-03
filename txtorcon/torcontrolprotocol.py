@@ -612,7 +612,7 @@ class TorControlProtocol(LineOnlyReceiver):
         args = firstline.split()
         name = args[0]
         if name in self.events:
-            self.events[name].got_update(rest[len(name) + 1:])
+            self.events[name].got_update(rest[len(name) + 0:])
             return
         # not considering this an error, as there's a slight window
         # after remove_event_listener is called (so the handler is
